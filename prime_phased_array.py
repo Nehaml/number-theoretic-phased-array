@@ -28,6 +28,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 N = 16
+STORY_MS = 3000   # time each layout stays on screen in the 'Parity story' animation
 PHI = (1 + 5 ** 0.5) / 2
 
 
@@ -159,8 +160,27 @@ fig.update_layout(
     scene=dict(xaxis=box, yaxis=box, zaxis=box, aspectmode="cube",
                camera=dict(eye=dict(x=0.4, y=1.6, z=0.9))),
     updatemenus=[dict(buttons=buttons, direction="down", x=0.0, xanchor="left", y=1.18,
-                      bgcolor="rgb(25,30,50)", font=dict(color="white", size=12))],
+                      bgcolor="rgb(25,30,50)", font=dict(color="white", size=12)),
+                 dict(type="buttons", showactive=False, x=0.0, xanchor="left", y=1.09,
+                      bgcolor="rgb(25,30,50)", font=dict(color="white", size=12),
+                      buttons=[dict(label="▶ Parity story", method="animate",
+                                    args=[None, dict(frame=dict(duration=STORY_MS, redraw=True),
+                                                     transition=dict(duration=0), fromcurrent=False)])])],
 )
+
+# "Parity story" animation: primes with 2 -> odd primes (ghost beam) -> parity fixed
+STORY = ["Primes 2, 3, 5, …", "Odd primes 3, 5, 7, …", "Parity-fixed odd primes (p+1)/2"]
+story_frames = []
+for name in STORY:
+    k = names.index(name)
+    vis = [False] * (2 * len(rows))
+    vis[2 * k] = vis[2 * k + 1] = True
+    story_frames.append(go.Frame(name=name, data=[dict(type=("surface" if i % 2 == 0 else "scatter"), visible=v,
+                                                        **({} if i % 2 == 0 else {"showlegend": False}))
+                                                   for i, v in enumerate(vis)],
+                                 traces=list(range(len(vis))),
+                                 layout=dict(title=dict(text=title_for(rows[k])))))
+fig.frames = story_frames
 
 with open("array_metrics.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0]))
