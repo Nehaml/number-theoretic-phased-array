@@ -102,8 +102,8 @@ def metrics(positions):
 # ------------------------------------------------------------ figure
 u_line = np.linspace(-1, 1, 4001)
 theta_deg = np.degrees(np.arccos(u_line))
-u_surf = np.linspace(-1, 1, 801)                 # sampled evenly in u so narrow lobes are resolved
-phi = np.linspace(0, 2 * np.pi, 36)
+u_surf = np.linspace(-1, 1, 601)                 # sampled evenly in u so narrow lobes are resolved
+phi = np.linspace(0, 2 * np.pi, 30)
 U, PHI_GRID = np.meshgrid(u_surf, phi)
 SIN = np.sqrt(1 - U ** 2)
 
@@ -172,6 +172,6 @@ for r in rows:
     print(f"{r['geometry']:45s} {r['aperture (λ)']:>10} {r['null-to-null width (u)']:>8} {r['peak sidelobe (dB)']:>7}")
 
 os.makedirs("docs", exist_ok=True)
-fig.write_html("docs/prime_phased_array.html", include_plotlyjs=True)
+fig.write_html("docs/prime_phased_array.html", include_plotlyjs="cdn")  # loads Plotly from its CDN: much smaller file
 print("Saved docs/prime_phased_array.html and array_metrics.csv")
 fig.show()
