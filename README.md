@@ -45,18 +45,7 @@ Takeaway: the arithmetic structure of the positions predicts exactly where unwan
 
 ![Parity-fixed primes](images/parity_fixed.png)
 
-## Run it
 
-```bash
-pip install -r requirements.txt
-python prime_phased_array.py
-```
 
-This opens the interactive figure (pick a layout from the dropdown), saves a self-contained HTML file to `docs/`, and writes `array_metrics.csv`. It also runs in Google Colab.
 
-## Related work
 
-Sparse arrays built from number theory are an active research area, for example **coprime arrays** (Vaidyanathan & Pal) and arrays based on difference sets. This project is a small, hands-on exploration of the same idea.
-
----
-MIT License · Built by Neha Mishra
